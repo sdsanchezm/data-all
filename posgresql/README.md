@@ -52,6 +52,43 @@ docker exec -it pg-dev psql -U app -d appdb
 psql "postgresql://app:secret@localhost:5432/appdb"
 ```
 
+## Docker Compose Example
+
+Save as `docker-compose.yml` (same credentials/volume idea as the `docker run` above):
+
+```yaml
+services:
+  db:
+    image: postgres:16
+    container_name: pg-dev
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: appdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg-dev-data:
+```
+
+```bash
+docker compose up -d          # start in background
+docker compose ps             # status
+docker compose logs -f db     # follow logs
+docker compose exec db psql -U app -d appdb
+docker compose stop           # stop
+docker compose down           # stop + remove container (keeps named volume)
+docker compose down -v        # also delete the volume (wipes data)
+```
+
 ## Explore the Container with Linux Commands
 
 ```bash
