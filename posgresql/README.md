@@ -89,6 +89,45 @@ docker compose down           # stop + remove container (keeps named volume)
 docker compose down -v        # also delete the volume (wipes data)
 ```
 
+## Query from Inside the Container (Docker Desktop)
+
+In Docker Desktop, open the Compose stack, select the `db` / `pg-dev` container, and click **Open in Terminal**. You land in a Linux shell *inside* the container — no `docker exec` needed.
+
+Connect with `psql` (client is already on the image):
+
+```bash
+# Interactive session (user/db from POSTGRES_* above)
+psql -U app -d appdb
+
+# If auth prompts for a password, use the compose value (secret)
+# or skip the prompt when peer/trust applies for local socket:
+psql -U app -d appdb -h localhost
+```
+
+Once at the `appdb=#` prompt:
+
+```sql
+\conninfo
+\dt
+\d ping
+SELECT * FROM ping LIMIT 20;
+\q                    -- leave psql (stays in the container shell)
+```
+
+One-shot queries without entering the interactive prompt:
+
+```bash
+psql -U app -d appdb -c 'SELECT version();'
+psql -U app -d appdb -c 'SELECT * FROM ping LIMIT 20;'
+psql -U app -d appdb -c '\d ping'
+```
+
+Quick readiness check from the same shell:
+
+```bash
+pg_isready -U app -d appdb
+```
+
 ## Explore the Container with Linux Commands
 
 ```bash
