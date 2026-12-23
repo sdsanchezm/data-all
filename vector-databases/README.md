@@ -1,5 +1,19 @@
 **Vector databases** store and query data as high-dimensional vectors (embeddings) so you can find items by *semantic similarity* rather than exact keyword matches.
 
+## Table of Contents
+
+- [Core idea](#core-idea)
+- [Why not a normal database?](#why-not-a-normal-database)
+- [Key concepts](#key-concepts)
+- [Popular vector databases (local-friendly first)](#popular-vector-databases-local-friendly-first)
+- [Local examples you can run today](#local-examples-you-can-run-today)
+  - [1. Chroma (simplest for quick testing)](#1-chroma-simplest-for-quick-testing)
+  - [2. FAISS (maximum speed, pure library)](#2-faiss-maximum-speed-pure-library)
+  - [3. Qdrant (local Docker or pure Python)](#3-qdrant-local-docker-or-pure-python)
+  - [4. LanceDB (embedded + Pandas-friendly)](#4-lancedb-embedded--pandas-friendly)
+- [Practical tips for local testing](#practical-tips-for-local-testing)
+- [Minimal RAG sketch (Chroma + any local LLM)](#minimal-rag-sketch-chroma--any-local-llm)
+
 ### Core idea
 1. Convert text, images, audio, etc. into dense numerical vectors (embeddings) using a model (e.g. sentence-transformers, OpenAI, CLIP).
 2. Store those vectors + metadata in a specialized index.
